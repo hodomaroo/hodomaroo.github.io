@@ -14,6 +14,25 @@ export const profile = {
 };
 
 export const entries = {
+  opendock: {
+    cover:{src:'./assets/opendock-cover.png',alt:'OpenDock 공식 홈페이지 대표 이미지',width:1200,height:630},
+    category:'projects',title:'OpenDock',kicker:'GDGoC KU × LALS · WorkTree 최우수상',subtitle:'웹에서 단백질과 리간드의 결합 구조를 예측하고 비교하는 플랫폼.',
+    summary:'AutoDock Vina 기반 단백질·리간드 결합 구조 예측 플랫폼',period:'2026년 2학기',org:'GDGoC KU × LALS · WorkTree',role:'팀원 · VINA-Worker 백엔드 개발',
+    tags:['Python','AutoDock Vina','AWS Lambda','EC2 Spot'],color:'blue',
+    sections:[
+      {title:'OpenDock',text:'OpenDock은 별도의 프로그램을 설치하지 않고도 브라우저에서 단백질과 리간드의 결합 구조를 예측하고, 결과를 3D로 비교할 수 있는 플랫폼입니다. 고려대학교 GDGoC와 LALS가 함께 진행한 프로젝트입니다.'},
+      {title:'맡은 역할',text:'팀에서 AutoDock Vina 계산을 처리하는 백엔드 서비스인 VINA-Worker를 개발했습니다.',bullets:['작업 요청을 검증하고 실행을 맡기는 내부 API와 Python 워커를 구현했습니다.','같은 요청을 다시 보내도 작업이 중복되지 않도록 처리하고, 작업 취소와 일부 장애에 대한 복구 기능을 구현했습니다.','AWS Lambda와 EC2 Spot 환경에서 동작을 검증했습니다. 외부 서비스에 연결하지 않고도 API와 워커를 점검할 수 있도록 단위 테스트를 작성했습니다.']},
+      {title:'수상',text:'OpenDock 팀은 2026년 2학기 GDGoC KU WorkTree에서 최우수상을 받았습니다.'}
+    ],related:['worktree'],links:[{label:'OpenDock 공식 홈페이지',url:'https://www.opendock.co.kr/'}]
+  },
+  worktree: {
+    category:'activities',title:'GDGoC KU WorkTree 최우수상',kicker:'수상 · 팀 프로젝트',subtitle:'OpenDock 팀으로 받은 2026년 2학기 최우수상.',
+    summary:'OpenDock · 단백질·리간드 결합 구조 예측 플랫폼',period:'2026년 2학기',org:'GDGoC KU',tags:['WorkTree','최우수상','OpenDock'],color:'mint',
+    sections:[
+      {title:'WorkTree',text:'WorkTree는 고려대학교 GDGoC에서 한 학기 동안 진행하는 팀 프로젝트 프로그램입니다. 2026년 2학기에 OpenDock 팀원으로 참여해 팀 최우수상을 받았습니다.'},
+      {title:'프로젝트 기여',text:'OpenDock에서 AutoDock Vina 작업을 처리하는 VINA-Worker의 내부 API와 워커를 개발하고, 단위 테스트와 클라우드 환경 검증을 담당했습니다.'}
+    ],related:['opendock'],links:[]
+  },
   crypto: {
     category:'projects',title:'암호화 이미지 분석과 Double AES',kicker:'Assignment · 정보보호',subtitle:'암호문에 남은 패턴에서 출발한 분석.',summary:'ECB 반복 블록 시각화 · 중간 일치 공격 구현',period:'2025.10',org:'고려대학교 · 정보보호',tags:['Python','암호학','AES'],color:'lilac',
     sections:[
@@ -157,7 +176,7 @@ export const entries = {
 };
 
 export const categories = {
-  projects:{title:'프로젝트',english:'Selected projects',description:'아이디어를 실제로 동작하는 서비스로.',ids:['roadmap','malo','medivc'],assignments:['cpu','systemdesign','crypto','hash'],color:'lilac'},
-  activities:{title:'대외활동·연구',english:'Beyond the classroom',description:'함께 만들고, 실험하며 넓혀온 경험.',groups:[{title:'대회',ids:['inthon','blockchain']},{title:'논문',ids:['research']},{title:'수상·선발',ids:['aimers','robotics']},{title:'스터디·학생회',ids:['studies','council']}],color:'mint'},
+  projects:{title:'프로젝트',english:'Selected projects',description:'아이디어를 실제로 동작하는 서비스로.',ids:['opendock','roadmap','malo','medivc'],assignments:['cpu','systemdesign','crypto','hash'],color:'lilac'},
+  activities:{title:'대외활동·연구',english:'Beyond the classroom',description:'함께 만들고, 실험하며 넓혀온 경험.',groups:[{title:'대회',ids:['inthon','blockchain']},{title:'논문',ids:['research']},{title:'수상·선발',ids:['worktree','aimers','robotics']},{title:'스터디·학생회',ids:['studies','council']}],color:'mint'},
   experience:{title:'경력',english:'Work experience',description:'현장의 문제를 소프트웨어로 풀어낸 경험.',ids:['kist','samsung'],color:'slate'}
 };
