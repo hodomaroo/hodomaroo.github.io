@@ -36,7 +36,7 @@ components:
 ## Overview
 
 ### Creative North Star
-An atom model on a quiet research desk: a cobalt nucleus connects all experience, three glass-like electrons lead to projects, activities/research and career. The homepage is an exploration surface, the CV is a concise index with a one-page English résumé download.
+An atom model on a quiet research desk: a cobalt nucleus connects all experience, three glass-like electrons lead to projects, activities/research and career. The homepage is an exploration surface, the CV is a concise index with one-page Korean and English résumé downloads.
 
 ### Product context and register
 - Audience: Korean-speaking readers evaluating Duho Kim's engineering work.
@@ -52,7 +52,7 @@ An atom model on a quiet research desk: a cobalt nucleus connects all experience
 Paper and surface provide the reading field; ink and muted provide hierarchy. Blue marks the nucleus, focus and navigation. Lilac, mint and slate distinguish categories but are always paired with text labels. No dark theme is implied. Forced colors preserve controls and system scrollbars.
 
 ## Typography
-Manrope provides display proportions, Noto Sans KR supplies Korean glyphs. DM Sans with Noto Sans KR handles prose. Body copy wraps at Korean word boundaries with overflow protection. Dates use tabular numerals. Detailed text uses 1.95 line height, while CV labels stay compact.
+Manrope provides display proportions, Noto Sans KR supplies Korean glyphs. DM Sans with Noto Sans KR handles prose. Body copy wraps at Korean word boundaries with overflow protection. Dates use tabular numerals. Detailed text uses 1.95 line height, while CV labels stay compact. On the web CV, use #111318 bold entry titles, #495262 body copy, #606c7c dates and #1f46b8 section headings. On narrow screens dates stack above the corresponding entry. The two PDF editions share IBM Plex Sans KR, right-aligned dates and a single-column layout.
 
 ## Layout
 Desktop homepage: introduction left, atom right. Under 760px the atom follows the introduction. All categories have direct text links. Content uses an 1180px maximum width, CV 1000px, article 900px. Phone padding is 22px. The right drawer becomes full width on phones. Global scrollbars retain stable layout.
@@ -69,7 +69,7 @@ Project visuals use the 18px primary radius, small tags use 5px, article images 
 Links and buttons are semantic, with visible blue focus. Hover accents are secondary to text. No disabled or pending actions are shown unless the action is unavailable. No forms or asynchronous remote records exist.
 
 ### Buttons and actions
-Header CV link is outlined; secondary links are underlined on hover. Motion pauses while the atom is hovered or keyboard focused; no visible motion control or instructional caption. Print uses the browser's print UI with a dedicated Korean CV print stylesheet. English CV downloads Duho_Kim_Resume_EN.pdf directly. The two actions share a wrapping toolbar.
+Header CV link is outlined; secondary links are underlined on hover. Motion pauses while the atom is hovered or keyboard focused; no visible motion control or instructional caption. Print uses the browser's print UI with a dedicated Korean CV print stylesheet. Korean and English CV links download the one-page firmware résumés (Duho_Kim_Resume_KO.pdf and Duho_Kim_Resume_EN.pdf). A separate print action preserves the full portfolio. The toolbar wraps on compact screens.
 
 ### Navigation and data display
 Hash routes support static hosting, direct links, reload, back and forward. Category lists and CV rows share content from data.mjs. Titles reflect the current route. Unknown paths show a navigable 404.

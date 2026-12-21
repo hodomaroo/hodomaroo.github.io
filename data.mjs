@@ -10,7 +10,13 @@ export const profile = {
     {period:'2025.03 — 현재', title:'고려대학교', description:'컴퓨터학과 · 전기전자공학부 이중전공', note:'학점 4.41 / 4.5 · 취득 62학점'},
     {period:'2019.03 — 2022.02', title:'서울로봇고등학교', description:'첨단로봇시스템과', note:''}
   ],
-  skills: [{label:'언어', value:'Python · JavaScript · C / C++ · Java'}, {label:'백엔드',value:'FastAPI · Node.js · Express · PostgreSQL'}, {label:'인프라',value:'Docker · Google Cloud Platform'}, {label:'로보틱스',value:'ROS · MoveIt · Unity XR · Gazebo'}]
+  skills: [
+    {label:'언어',value:'C · C++ · ARM 어셈블리 · Python · Verilog · JavaScript · Java'},
+    {label:'임베디드·구조',value:'ARM Cortex-A9 · RISC-V RV32I · AVR ATmega128 · UART · GPIO'},
+    {label:'개발·검증',value:'Git · Linux · Vitis · Questa · Quartus · Python 단위 테스트 · Docker · AWS'},
+    {label:'로보틱스',value:'ROS · MoveIt · Unity XR · Gazebo'},
+    {label:'백엔드',value:'FastAPI · Node.js · Express · PostgreSQL'}
+  ]
 };
 
 export const entries = {
@@ -51,18 +57,21 @@ export const entries = {
     ],links:[]
   },
   cpu: {
-    category:'projects',title:'Verilog 파이프라인 설계',kicker:'Assignment · 컴퓨터구조',subtitle:'명령어의 실행을 하드웨어로 연결하다.',summary:'Verilog 기반 파이프라인 설계 · 명령어 제어와 데이터패스 구현',period:'2025.10 — 2025.12',org:'고려대학교 · 컴퓨터구조',tags:['Verilog','RV32I','파이프라인','시뮬레이션'],color:'blue',
+    category:'projects',title:'RV32I 파이프라인 프로세서 설계',kicker:'COSE222 · 컴퓨터구조',subtitle:'단일 사이클 CPU에 명령어를 추가하고 파이프라인에서 데이터 의존성과 분기를 처리했습니다.',summary:'Verilog 명령어 확장 · 데이터 및 제어 해저드 처리 · FPGA 검증',period:'2025.10 — 2025.12',org:'고려대학교 · 컴퓨터구조',tags:['Verilog','RV32I','Questa','Quartus','DE10-Lite'],color:'blue',
     sections:[
-      {title:'설계 과제',text:'Verilog를 활용해 명령어 실행 흐름과 파이프라인을 설계하고, 마일스톤별 구현·하드웨어 변경·시뮬레이션을 정리한 과제입니다.'},
-      {title:'명령어 제어와 데이터패스',text:'Milestone 3 기록에서는 RV32I CPU의 명령어 처리와 제어 신호를 보완했습니다.',bullets:['JALR(ret)의 제어 신호 분기와 ALU 연산 결과를 이용한 PC 갱신 처리','XORI·XOR의 ALU 제어 및 연산 결과 처리','BGEU 활성화 처리와 제어 유닛의 신호 매핑 수정']},
-      {title:'최종 시연',text:'최종 영상에 코드 설명, 하드웨어 수정 사항, 시뮬레이션 분석과 동작 확인을 담았습니다.',bullets:['00:00 코드 설명 · 02:57 하드웨어 수정 사항','10:50 시뮬레이션 분석 · 16:36 동작 확인']}
+      {title:'명령어와 하드웨어 연결',text:'C 코드를 RV32I로 교차 컴파일한 뒤 역어셈블 결과를 읽고, 실행에 필요한 명령어를 제공된 단일 사이클 CPU와 대조했습니다. DE10-Lite의 LED와 7세그먼트 표시기는 메모리에 매핑된 GPIO 레지스터로 제어했습니다.'},
+      {title:'명령어 확장',text:'함수에서 복귀할 때 사용하는 JALR의 제어 신호가 빠져 있어 ALU 연산 결과로 프로그램 카운터를 갱신하도록 데이터패스를 수정했습니다. XOR와 XORI의 ALU 연산을 추가하고, 부호 없는 비교 분기인 BGEU의 제어 신호도 연결했습니다.'},
+      {title:'파이프라인과 해저드 처리',text:'앞선 명령어의 연산 결과가 필요한 경우와 분기로 실행 경로가 바뀌는 경우를 나눠 처리했습니다. 실행 단계에서 분기 여부와 점프 목적지를 계산하고, 시뮬레이션에서 명령어 흐름을 확인했습니다.'},
+      {title:'시뮬레이션과 보드 검증',text:'Questa에서 파형을 분석하고 Quartus로 합성한 뒤, DE10-Lite의 7세그먼트 표시기로 최종 동작을 확인했습니다.',links:[{label:'02:57 하드웨어 변경',url:'https://youtu.be/P1j3P6Y59DY?t=177'},{label:'10:50 시뮬레이션',url:'https://youtu.be/P1j3P6Y59DY?t=650'},{label:'16:36 보드 시연',url:'https://youtu.be/P1j3P6Y59DY?t=996'}]}
     ],links:[{label:'최종 시연 영상',url:'https://youtu.be/P1j3P6Y59DY'},{label:'Milestone 3 설계 기록',url:'https://app.notion.com/p/Computer-Architecture-Milestone-3-2a688e93e4ae80a1a897c3d46ff30394'}]
   },
   systemdesign: {
-    category:'projects',title:'컴퓨터시스템설계 미니 프로젝트',kicker:'Assignment · 컴퓨터시스템설계',subtitle:'코드에서 보드 위의 동작까지.',summary:'시스템 구현과 LED·Tera Term을 통한 동작 검증',period:'2026.06',org:'고려대학교 · 컴퓨터시스템설계',tags:['시스템 설계','하드웨어','동작 검증'],color:'slate',
+    category:'projects',title:'ARM 미니 OS와 태스크 스케줄러',kicker:'COSE321 · 컴퓨터시스템설계',subtitle:'1ms마다 실행을 멈추고, 다음 차례에 멈춘 지점부터 이어 가는 스케줄러를 만들었습니다.',summary:'Cortex-A9 타이머 인터럽트 · 라운드 로빈 스케줄링 · UART 디버깅',period:'2026.03 — 2026.06',org:'고려대학교 · 컴퓨터시스템설계',tags:['C','ARM 어셈블리','ZedBoard','Cortex-A9','Vitis'],color:'slate',
     sections:[
-      {title:'과제',text:'컴퓨터시스템설계 수업에서 진행한 미니 프로젝트입니다. 구현 코드를 설명하고, LED와 Tera Term 화면을 통해 실제 동작을 확인하는 과정을 시연 영상으로 정리했습니다.'},
-      {title:'시연 구성',bullets:['00:00 구현 코드 설명','21:00 LED를 이용한 정상 동작 확인','21:30 Tera Term 출력으로 동작 확인']}
+      {title:'세 태스크를 번갈아 실행하기',text:'수업에서 제공한 C 프로그램 세 개는 모두 무한 루프를 돕니다. 한 프로그램이 끝나기를 기다리면 다음 프로그램은 실행될 수 없습니다. ZedBoard의 ARM Cortex-A9에서 타이머 인터럽트로 실행권을 넘기는 미니 OS를 구현했습니다.'},
+      {title:'문맥 전환',bullets:['인터럽트 컨트롤러(GIC), 타이머와 UART를 초기화하고 태스크별 스택과 제어 블록(TCB)을 구성했습니다.','1ms마다 인터럽트 처리 루틴에서 현재 태스크의 레지스터를 저장하고, 다음 태스크의 레지스터를 복원했습니다.','세 태스크의 우선순위를 같게 두고 라운드 로빈 방식으로 순환 실행했습니다.']},
+      {title:'실제 보드에서 검증',text:'선택 정렬 결과는 LED로 확인했습니다. Tera Term에서는 Dhrystone 벤치마크의 진행 메시지와 세 번째 태스크의 문자열 출력을 확인했습니다.',links:[{label:'21:00 LED 시연',url:'https://youtu.be/98ScMInltms?t=1260'},{label:'21:30 UART 출력',url:'https://youtu.be/98ScMInltms?t=1290'}]},
+      {title:'레지스터와 캐시 실습',text:'Vitis에서 ARM 어셈블리를 한 명령어씩 실행하며 메모리와 레지스터 변화를 추적했습니다. 정렬 코드의 여러 지점에서 R0–R15와 CPSR을 UART로 출력해 상태를 비교했습니다. 별도 실습에서는 스위치로 L1·L2 캐시를 켜고 끄며 LED 점멸 주기의 차이를 관찰했습니다.'}
     ],links:[{label:'미니 프로젝트 시연 영상',url:'https://youtu.be/98ScMInltms'}]
   },
   aimers: {
@@ -121,7 +130,7 @@ export const entries = {
   },
   kist: {
     category:'experience', title:'한국과학기술연구원', kicker:'KIST · 연구 인턴', subtitle:'XR에서 실제 로봇까지.',
-    summary:'XR 디지털 트윈 기반 로봇 원격 조작 시스템 개발', period:'2026.06 — 2026.08', org:'한국과학기술연구원 (KIST)', role:'연구 인턴', tags:['ROS','MoveIt','Unity XR','MongoDB'], color:'blue',
+    summary:'XR 로봇 원격 조작 시스템 개발 · PC 3대 간 좌표계·상태 동기화 오류 해결', period:'2026.06 — 2026.08', org:'한국과학기술연구원 (KIST)', role:'연구 인턴', tags:['ROS','MoveIt','Unity XR','MongoDB'], color:'blue',
     sections:[
       {title:'담당 업무', text:'VR에서 지정한 파지 위치를 실제 로봇 팔의 움직임으로 변환하는 XR 디지털 트윈 기반 원격 조작 시스템을 개발했습니다.'},
       {title:'로봇 동작 설계', bullets:['MoveIt 원격 조작 액션 서버를 설계하고, XR 회전축과 중심 좌표로부터 Cartesian 궤적을 생성했습니다.','접근 → 파지 → 회전 → 이탈로 이어지는 상태 기계를 구현했습니다.','대각도 회전 시 손목 관절 한계를 재파지 분할로 해결하고, 직전 세그먼트의 관절 사용량을 바탕으로 되감기 방향을 보정했습니다.']},
@@ -131,7 +140,7 @@ export const entries = {
   },
   samsung: {
     category:'experience', title:'삼성전자', kicker:'DS 부문 · 메모리사업부', subtitle:'반복되던 계측 리포트를 하나의 파이프라인으로.',
-    summary:'설비 엔지니어 · 반도체 NPW 계측 리포트 자동화', period:'2022.02 — 2026.03', org:'삼성전자 DS 부문 메모리사업부',role:'설비 엔지니어',tags:['Python','FastAPI','Pandas','APScheduler'], color:'slate',
+    summary:'설비 엔지니어 · Python으로 반도체 NPW 계측 데이터 수집과 리포트 발행 자동화', period:'2022.02 — 2026.03', org:'삼성전자 DS 부문 메모리사업부',role:'설비 엔지니어',tags:['Python','FastAPI','Pandas','APScheduler'], color:'slate',
     sections:[
       {title:'담당 업무',text:'반도체 NPW 계측 리포트의 수기 작성 과정을 데이터 적재, 분석·가공, 리포트 발행으로 이어지는 자동화 시스템으로 전환했습니다.'},
       {title:'구현',bullets:['APScheduler·Pandas·FastAPI를 활용해 실시간 데이터 적재와 가공, 리포트 발행 파이프라인을 설계하고 구현했습니다.','HTML·JavaScript 기반 사내 웹 UI와 백엔드 API를 개발했습니다.','데이터 수집부터 리포트 발행까지 전체 흐름을 연결했습니다.']},
@@ -170,13 +179,17 @@ export const entries = {
     ],links:[{label:'블로그 학습 기록',url:'https://openhodu.tistory.com/'}]
   },
   robotics: {
-    category:'activities',title:'모바일 로보틱스',kicker:'대회 · 수상',subtitle:'시스템을 만드는 첫 경험.',summary:'전국·지방기능경기대회 모바일 로보틱스 부문 수상',period:'2020 — 2021',org:'기능경기대회',tags:['로보틱스','수상'],color:'slate',
-    sections:[{title:'수상 내역',bullets:['2021 전국기능경기대회 · 모바일 로보틱스 우수상 (4위)','2021 지방기능경기대회 · 모바일 로보틱스 은상','2020 지방기능경기대회 · 모바일 로보틱스 동상']}],links:[{label:'기존 수상 기록',url:'https://hodomaroo.github.io/cv.html'}]
+    category:'activities',title:'모바일 로보틱스',kicker:'대회 · 수상',subtitle:'ATmega128 로봇 제어와 C++ 경로 탐색.',summary:'전국기능경기대회 4위 · 지방기능경기대회 은상·동상',period:'2020 — 2021',org:'기능경기대회',tags:['C / C++','ATmega128','USART','로보틱스'],color:'slate',
+    sections:[
+      {title:'모바일 로봇 제어',text:'서울로봇고등학교 모바일 로보틱스 동아리에서 ATmega128 기반 로봇으로 기능경기대회를 준비했습니다. 로봇의 C 제어 코드는 USART 수신 인터럽트에서 거리 센서 10개의 데이터를 받아 체크섬을 검사합니다. 타이머 인터럽트로 적외선 센서의 상태 변화를 감지하고, LCD에서 센서 입력을 확인할 수 있습니다.'},
+      {title:'경로 탐색과 물체 정렬',text:'대회 과제 중 하나는 경기장에 놓인 물체를 목표 위치로 옮기는 문제였습니다. C++ 코드에서 경기장을 정점 18개의 그래프로 표현하고, 깊이 우선 탐색과 백트래킹으로 이동 가능한 경로와 물체를 옮길 순서를 찾았습니다.'},
+      {title:'수상 내역',bullets:['2021 전국기능경기대회 · 모바일 로보틱스 우수상 (4위)','2021 지방기능경기대회 · 모바일 로보틱스 은상','2020 지방기능경기대회 · 모바일 로보틱스 동상']}
+    ],links:[{label:'로봇 제어 코드',url:'https://github.com/hodomaroo/mobileRobotics'},{label:'대회 알고리즘',url:'https://github.com/hodomaroo/mobileRoboticsAlgorithm'}]
   }
 };
 
 export const categories = {
-  projects:{title:'프로젝트',english:'Selected projects',description:'아이디어를 실제로 동작하는 서비스로.',ids:['opendock','roadmap','malo','medivc'],assignments:['cpu','systemdesign','crypto','hash'],color:'lilac'},
+  projects:{title:'프로젝트',english:'Selected projects',description:'아이디어를 실제로 동작하는 서비스로.',ids:['opendock','roadmap','malo','medivc'],assignments:['systemdesign','cpu','crypto','hash'],color:'lilac'},
   activities:{title:'대외활동·연구',english:'Beyond the classroom',description:'함께 만들고, 실험하며 넓혀온 경험.',groups:[{title:'대회',ids:['inthon','blockchain']},{title:'논문',ids:['research']},{title:'수상·선발',ids:['worktree','aimers','robotics']},{title:'스터디·학생회',ids:['studies','council']}],color:'mint'},
   experience:{title:'경력',english:'Work experience',description:'현장의 문제를 소프트웨어로 풀어낸 경험.',ids:['kist','samsung'],color:'slate'}
 };
